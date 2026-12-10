@@ -1,4 +1,4 @@
-/* The Wedding Song Co. — main.js (v1.0.0) */
+/* The Wedding Song Co. — main.js (v1.1.0) */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, body = d.body;
@@ -133,6 +133,26 @@
     });
     paint();
   });
+
+  /* Confetti pop on buttons and play */
+  if (!reduce) {
+    var cols = ['#ff5d8f', '#ffc93c', '#22d3c5', '#7c5cff', '#ff8a3d'];
+    d.addEventListener('pointerdown', function (e) {
+      var t = e.target.closest && e.target.closest('.btn, .play, .filter');
+      if (!t) return;
+      var box = d.createElement('div'); box.className = 'confetti';
+      box.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+      for (var i = 0; i < 14; i++) {
+        var p = d.createElement('i'), a = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 60;
+        p.style.setProperty('--col', cols[i % cols.length]);
+        p.style.setProperty('--x', Math.cos(a) * dist + 'px');
+        p.style.setProperty('--y', Math.sin(a) * dist - 20 + 'px');
+        p.style.setProperty('--r', (Math.random() * 540 - 270) + 'deg');
+        box.appendChild(p);
+      }
+      body.appendChild(box); setTimeout(function () { box.remove(); }, 900);
+    });
+  }
 
   /* Sample filters */
   var filters = $$('.filter');

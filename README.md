@@ -11,4 +11,4 @@ Multi-page marketing site for a custom wedding song studio. Static HTML, CSS and
 - **Prices, testimonials, stats, team names:** all placeholder copy.
 
 ## Versioning
-Assets are loaded with a version tag (`style.css?v=1.0.0`, `logo.svg?v=1.0.0`, `main.js?v=1.0.0`). Bump it on every page after changing CSS or the logo so browsers fetch the new file.
+Assets are loaded with a version tag (`style.css?v=1.1.0`, `logo.svg?v=1.1.0`, `main.js?v=1.1.0`). Bump it on every page after changing CSS or the logo so browsers fetch the new file.
